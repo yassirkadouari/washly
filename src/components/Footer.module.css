@@ -1,0 +1,13 @@
+.footer{padding:60px 0 30px;background:var(--dark-800);border-top:1px solid var(--glass-border);}
+.grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo img{height:32px;border-radius:6px;}
+.logo span{font-family:'Outfit',sans-serif;font-size:1.2rem;font-weight:800;background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.brand p{color:#64748b;font-size:0.9rem;margin-top:16px;max-width:300px;}
+.col h4{font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#f1f5f9;margin-bottom:16px;}
+.col a{display:block;color:#64748b;text-decoration:none;font-size:0.9rem;padding:4px 0;transition:var(--transition);}
+.col a:hover{color:var(--teal-400);}
+.bottom{text-align:center;padding-top:30px;border-top:1px solid var(--glass-border);color:#475569;font-size:0.8rem;}
+
+@media(max-width:968px){.grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.grid{grid-template-columns:1fr;}}

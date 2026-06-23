@@ -1,0 +1,19 @@
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.card{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:40px 32px;transition:var(--transition);text-align:center;position:relative;}
+.featured{border-color:var(--teal-500);background:linear-gradient(135deg,rgba(13,148,136,0.15),rgba(34,211,238,0.05));transform:scale(1.05);}
+.featured::before{content:'POPULAIRE';position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:4px 20px;background:var(--gradient-primary);border-radius:50px;font-size:0.7rem;font-weight:700;letter-spacing:1px;color:white;}
+.card:hover{transform:translateY(-8px);border-color:rgba(13,148,136,0.4);}
+.featured:hover{transform:scale(1.05) translateY(-8px);}
+.card h3{font-size:1.3rem;font-weight:700;margin-bottom:8px;}
+.desc{color:#64748b;font-size:0.85rem;margin-bottom:12px;}
+.price{font-family:'Outfit',sans-serif;font-size:3rem;font-weight:900;margin:20px 0;background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.price span{font-size:1rem;font-weight:500;}
+.features{list-style:none;text-align:left;margin-bottom:32px;}
+.features li{padding:10px 0;border-bottom:1px solid var(--glass-border);font-size:0.9rem;color:#94a3b8;display:flex;align-items:center;gap:10px;}
+.check{color:var(--teal-400);font-weight:700;}
+
+@media(max-width:968px){
+  .grid{grid-template-columns:1fr;}
+  .featured{transform:none;}
+  .featured:hover{transform:translateY(-8px);}
+}

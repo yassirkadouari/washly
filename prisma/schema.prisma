@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  password      String
+  role          String    @default("CLIENT") // CLIENT, ADMIN, WORKER, DELIVERY
+  loyaltyPoints Int       @default(0)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  orders        Order[]
+}
+
+model Order {
+  id             String      @id @default(cuid())
+  userId         String
+  user           User        @relation(fields: [userId], references: [id])
+  status         String      @default("PENDING") // PENDING, TO_PICKUP, IN_WASHING, TO_DELIVER, COMPLETED
+  totalPrice     Float
+  pointsEarned   Int         @default(0)
+  pointsUsed     Int         @default(0)
+  deliveryOption Boolean     @default(true)
+  clientAddress  String?
+  clientPhone    String?
+  items          OrderItem[]
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+}
+
+model OrderItem {
+  id          String   @id @default(cuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id])
+  serviceType String   // classic, premium, kilo
+  quantity    Int
+  unitPrice   Float
+}
